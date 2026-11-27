@@ -1,24 +1,49 @@
+
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
 
 export default function Stat({ value, suffix = "", label }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
-    let frame = 0;
-    const start = performance.now();
-    const duration = 1100;
-    const tick = (now) => {
-      const progress = Math.min(1, (now - start) / duration);
-      setCurrent(Math.round(value * (1 - Math.pow(1 - progress, 3))));
-      if (progress < 1) frame = requestAnimationFrame(tick);
+    const element = ref.current;
+    if (!element) return;
+
+    let frame;
+    let observer;
+
+    const startAnimation = () => {
+      const start = performance.now();
+      const duration = 1100;
+
+      const tick = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        setCurrent(
+          Math.round(value * (1 - Math.pow(1 - progress, 3)))
+        );
+
+        if (progress < 1) {
+          frame = requestAnimationFrame(tick);
+        }
+      };
+
+      frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, value]);
+
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        startAnimation();
+        observer.disconnect();
+      }
+    }, { rootMargin: "-60px" });
+
+    observer.observe(element);
+
+    return () => {
+      observer?.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
 
   return (
     <div ref={ref} className="border-l border-white/10 pl-4 sm:pl-6">

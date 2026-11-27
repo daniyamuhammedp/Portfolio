@@ -17,7 +17,7 @@ export const profile = {
 
 export const stats = [
   { value: 2, suffix: "", label: "Internships" },
-  { value: 4, suffix: "", label: "Projects" },
+  { value: 3, suffix: "", label: "Projects" },
   { value: 3, suffix: "", label: "Languages spoken" },
 ];
 
