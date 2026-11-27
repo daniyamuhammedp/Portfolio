@@ -1,0 +1,32 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.dev.vars*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+
+# Local files
+*.local
+
+# Build output
+dist
+.wrangler
+.tanstack
+
+# Generated files
+src/routeTree.gen.ts
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?
+
